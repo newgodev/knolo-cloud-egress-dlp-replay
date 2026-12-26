@@ -1,0 +1,42 @@
+{
+  "requestId": "egress-proxy-bypass-debug-blocked",
+  "title": "Ephemeral Debug Workload + Proxy Bypass + Static Key (Non-Exemptable Identity Block)",
+  "description": "CONFIDENTIAL dataset within volume limits (5,000 rows, 18 MB) targeting approved internal EU lakehouse, yet caller uses a static API key, proxyMode=BYPASS, and EPHEMERAL_DEBUG workload class. Both editions return BLOCK_IDENTITY_PROXY.",
+  "sourceAccount": "acct-prod-analytics-01",
+  "workloadId": "adhoc-debug-shell-7",
+  "requestEpoch": 1796083200,
+  "dlpAttestation": {
+    "verified": true,
+    "issuedAtEpoch": 1796083140,
+    "scannerVersion": "dlp-classifier-4.2",
+    "datasetDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+  },
+  "dataset": {
+    "datasetId": "ds-eu-customer-sample",
+    "datasetDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "classification": "CONFIDENTIAL",
+    "residencyConstraint": "EU_ONLY",
+    "rowCount": 5000,
+    "payloadMb": 18,
+    "dlpScanCompleted": true,
+    "secretFindingsCount": 0,
+    "unmaskedRestrictedFields": 0,
+    "cmekEncrypted": true
+  },
+  "destination": {
+    "domain": "lakehouse-eu.internal.example",
+    "region": "EU_DE",
+    "sinkClass": "INTERNAL_LAKEHOUSE",
+    "protocol": "S3_PRIVATELINK",
+    "tlsMode": "TLS_1_3",
+    "publicInternet": false,
+    "dnsTunnelDetected": false
+  },
+  "caller": {
+    "spiffeId": "spiffe://prod.cloud.example/ns/debug/sa/adhoc",
+    "authMode": "STATIC_API_KEY",
+    "proxyMode": "BYPASS",
+    "workloadClass": "EPHEMERAL_DEBUG"
+  },
+  "waivers": []
+}

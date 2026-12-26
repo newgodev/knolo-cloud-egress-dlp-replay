@@ -1,0 +1,116 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "ef82b51f5936f0711bad19b859e1039312fff5852f45e96f26eeb99c19abc965",
+    "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_d95508d356e64b1ca5c56381",
+    "createdAt": "2026-12-26T23:46:18.935Z",
+    "imageId": "edition-a",
+    "byteSha256": "ef82b51f5936f0711bad19b859e1039312fff5852f45e96f26eeb99c19abc965",
+    "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea",
+    "query": "network perimeter covert dns tunnel boundary",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 14,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 2,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "network",
+              "phrase": false
+            },
+            {
+              "text": "perimeter",
+              "phrase": false
+            },
+            {
+              "text": "covert",
+              "phrase": false
+            },
+            {
+              "text": "dns",
+              "phrase": false
+            },
+            {
+              "text": "tunnel",
+              "phrase": false
+            },
+            {
+              "text": "boundary",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-9e18ececa7b41fcee97deda0cc034e27c55dbb663260ce5eb43aed8111fb3611",
+      "hits": [
+        {
+          "objectId": "sha256-fc5bb099fbb623ba85f50af9fb308418a50ab04cd5a5741889aeedc6c98a1cd1",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-6ff6f88f24db040f12fbb524d0102e07ba111134fa9fac918a2b6fd00255efb2"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-9e18ececa7b41fcee97deda0cc034e27c55dbb663260ce5eb43aed8111fb3611",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-fc5bb099fbb623ba85f50af9fb308418a50ab04cd5a5741889aeedc6c98a1cd1",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-6ef60880f2c29bc1674c5596db2b20c4238607b5638a29e1679915c0f33a73eb"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-fc5bb099fbb623ba85f50af9fb308418a50ab04cd5a5741889aeedc6c98a1cd1",
+        "start": 0,
+        "end": 1248
+      }
+    ]
+  }
+}

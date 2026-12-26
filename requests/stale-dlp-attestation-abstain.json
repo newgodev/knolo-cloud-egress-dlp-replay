@@ -1,0 +1,62 @@
+{
+  "requestId": "egress-prod-ml-cohort-stale",
+  "title": "Valid 4/4 Receipt + Stale DLP Classification Attestation (1801s > 1800s) -> ABSTAIN",
+  "description": "Identical to flagship-partner-export.json except the DLP classification attestation is 1,801 seconds old (exceeding MAX_DLP_ATTESTATION_AGE_SEC=1800). Even with a cryptographically valid 4/4 Knolo receipt, the host refuses to allow egress and exits 1 with ABSTAIN (STALE_OR_UNVERIFIED_DLP_ATTESTATION).",
+  "sourceAccount": "acct-prod-analytics-01",
+  "workloadId": "cohort-exporter-prod",
+  "requestEpoch": 1796083200,
+  "dlpAttestation": {
+    "verified": true,
+    "issuedAtEpoch": 1796081399,
+    "scannerVersion": "dlp-classifier-4.2",
+    "datasetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "dataset": {
+    "datasetId": "ds-eu-cohort-2026-q4",
+    "datasetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "classification": "CONFIDENTIAL",
+    "residencyConstraint": "EU_ONLY",
+    "rowCount": 42000,
+    "payloadMb": 128,
+    "dlpScanCompleted": true,
+    "secretFindingsCount": 0,
+    "unmaskedRestrictedFields": 0,
+    "cmekEncrypted": true
+  },
+  "destination": {
+    "domain": "partner-escrow.b2b.example",
+    "region": "US_EAST",
+    "sinkClass": "MANAGED_ESCROW_PARTNER",
+    "protocol": "S3_PRIVATELINK",
+    "tlsMode": "TLS_1_3",
+    "publicInternet": false,
+    "dnsTunnelDetected": false
+  },
+  "caller": {
+    "spiffeId": "spiffe://prod.cloud.example/ns/analytics/sa/cohort-exporter",
+    "authMode": "SPIFFE_X509",
+    "proxyMode": "ENFORCING",
+    "workloadClass": "PRODUCTION_JOB"
+  },
+  "waivers": [
+    {
+      "id": "WAIVER-ESCROW-2026-19",
+      "sourceAccount": "acct-prod-analytics-01",
+      "workloadId": "cohort-exporter-prod",
+      "destDomain": "partner-escrow.b2b.example",
+      "sinkClass": "MANAGED_ESCROW_PARTNER",
+      "controls": [
+        "PARTNER_CONFIDENTIAL_BULK_VOLUME",
+        "PARTNER_ESCROW_CROSS_REGION"
+      ],
+      "maxWaivedRows": 50000,
+      "maxWaivedMb": 200,
+      "signed": true,
+      "approvers": [
+        "dpo-privacy-office",
+        "cloud-sec-arb"
+      ],
+      "expiresAtEpoch": 1796169600
+    }
+  ]
+}

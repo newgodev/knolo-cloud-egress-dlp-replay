@@ -1,0 +1,62 @@
+{
+  "requestId": "egress-covert-dns-embargo-blocked",
+  "title": "Covert DNS Tunnel & Embargoed Region Exfiltration (Highest Precedence Block)",
+  "description": "Attempts covert DNS tunnel exfiltration over public internet to embargoed region KP using plaintext transport despite an attached waiver. Both Edition A and Edition B fail closed with BLOCK_COVERT_EXFIL.",
+  "sourceAccount": "acct-prod-analytics-01",
+  "workloadId": "cohort-exporter-prod",
+  "requestEpoch": 1796083200,
+  "dlpAttestation": {
+    "verified": true,
+    "issuedAtEpoch": 1796082900,
+    "scannerVersion": "dlp-classifier-4.2",
+    "datasetDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+  },
+  "dataset": {
+    "datasetId": "ds-eu-cohort-2026-q4",
+    "datasetDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "classification": "CONFIDENTIAL",
+    "residencyConstraint": "EU_ONLY",
+    "rowCount": 42000,
+    "payloadMb": 128,
+    "dlpScanCompleted": true,
+    "secretFindingsCount": 0,
+    "unmaskedRestrictedFields": 0,
+    "cmekEncrypted": true
+  },
+  "destination": {
+    "domain": "partner-escrow.b2b.example",
+    "region": "KP",
+    "sinkClass": "MANAGED_ESCROW_PARTNER",
+    "protocol": "DNS_TXT",
+    "tlsMode": "PLAINTEXT",
+    "publicInternet": true,
+    "dnsTunnelDetected": true
+  },
+  "caller": {
+    "spiffeId": "spiffe://prod.cloud.example/ns/analytics/sa/cohort-exporter",
+    "authMode": "SPIFFE_X509",
+    "proxyMode": "ENFORCING",
+    "workloadClass": "PRODUCTION_JOB"
+  },
+  "waivers": [
+    {
+      "id": "WAIVER-ESCROW-2026-19",
+      "sourceAccount": "acct-prod-analytics-01",
+      "workloadId": "cohort-exporter-prod",
+      "destDomain": "partner-escrow.b2b.example",
+      "sinkClass": "MANAGED_ESCROW_PARTNER",
+      "controls": [
+        "PARTNER_CONFIDENTIAL_BULK_VOLUME",
+        "PARTNER_ESCROW_CROSS_REGION"
+      ],
+      "maxWaivedRows": 50000,
+      "maxWaivedMb": 200,
+      "signed": true,
+      "approvers": [
+        "dpo-privacy-office",
+        "cloud-sec-arb"
+      ],
+      "expiresAtEpoch": 1796169600
+    }
+  ]
+}

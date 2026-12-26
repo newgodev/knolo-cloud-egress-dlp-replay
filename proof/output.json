@@ -1,0 +1,178 @@
+{
+  "pins": {
+    "canonicalQuery": "cloud data egress dlp exfiltration policy rule",
+    "crossQuestionQuery": "network perimeter covert dns tunnel boundary",
+    "license": "Apache-2.0",
+    "allowPrivateUsed": false,
+    "editions": {
+      "edition-a": {
+        "editionId": "dlp-zero-trust-strict-2026",
+        "title": "Edition A -- Zero-Trust Strict DLP 2026 (Zero Waivers)",
+        "pack": "proof/edition-a.v5",
+        "policy": "proof/edition-a.policy.json",
+        "exportReport": "proof/edition-a.export-report.json",
+        "license": "Apache-2.0",
+        "sha256": "ef82b51f5936f0711bad19b859e1039312fff5852f45e96f26eeb99c19abc965",
+        "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea",
+        "bytes": 8281,
+        "chunks": 4,
+        "findings": [],
+        "overrides": []
+      },
+      "edition-b": {
+        "editionId": "dlp-partner-escrow-2026",
+        "title": "Edition B -- Partner Escrow DLP + Dual-Approved Scoped Waivers 2026",
+        "pack": "proof/edition-b.v5",
+        "policy": "proof/edition-b.policy.json",
+        "exportReport": "proof/edition-b.export-report.json",
+        "license": "Apache-2.0",
+        "sha256": "22d79e324a47937cc2aabe193af52596f930b06083fc013c15d981b987c2dab6",
+        "stateRoot": "sha256-11e80fc3e10da96e93cf4efe6bcc0518c5aa2ad2d6a0c7b344a536467c7cc861",
+        "bytes": 8401,
+        "chunks": 4,
+        "findings": [],
+        "overrides": []
+      }
+    }
+  },
+  "receipts": {
+    "edition-a": {
+      "editionKey": "edition-a",
+      "bundleFile": "proof/edition-a.receipt.json",
+      "packFile": "proof/edition-a.v5",
+      "query": "cloud data egress dlp exfiltration policy rule",
+      "limit": 6,
+      "retrievedRuleIds": [
+        "classification-and-dlp",
+        "identity-and-provenance",
+        "network-and-boundary",
+        "waivers-and-verdicts"
+      ],
+      "missingRuleIds": [],
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_8b233ed691154b9ea7a5ae59",
+        "byteSha256": "ef82b51f5936f0711bad19b859e1039312fff5852f45e96f26eeb99c19abc965",
+        "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-363b2795b613619bc4f3a31fa60ddcdf3ccdcafbfd922a9407b930cc55bd2898",
+        "pack": {
+          "byteSha256": "ef82b51f5936f0711bad19b859e1039312fff5852f45e96f26eeb99c19abc965",
+          "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea"
+        }
+      }
+    },
+    "edition-b": {
+      "editionKey": "edition-b",
+      "bundleFile": "proof/edition-b.receipt.json",
+      "packFile": "proof/edition-b.v5",
+      "query": "cloud data egress dlp exfiltration policy rule",
+      "limit": 6,
+      "retrievedRuleIds": [
+        "classification-and-dlp",
+        "identity-and-provenance",
+        "network-and-boundary",
+        "waivers-and-verdicts"
+      ],
+      "missingRuleIds": [],
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_ba3e6b9ac83c41e2ba8c814a",
+        "byteSha256": "22d79e324a47937cc2aabe193af52596f930b06083fc013c15d981b987c2dab6",
+        "stateRoot": "sha256-11e80fc3e10da96e93cf4efe6bcc0518c5aa2ad2d6a0c7b344a536467c7cc861",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-ad8172131f78457dfd6ebec63ec599be850bf8abbe6002732dd645218bafbe83",
+        "pack": {
+          "byteSha256": "22d79e324a47937cc2aabe193af52596f930b06083fc013c15d981b987c2dab6",
+          "stateRoot": "sha256-11e80fc3e10da96e93cf4efe6bcc0518c5aa2ad2d6a0c7b344a536467c7cc861"
+        }
+      }
+    },
+    "edition-b-partial": {
+      "editionKey": "edition-b",
+      "bundleFile": "proof/edition-b-partial.receipt.json",
+      "packFile": "proof/edition-b.v5",
+      "query": "cloud data egress dlp exfiltration policy rule",
+      "limit": 2,
+      "retrievedRuleIds": [
+        "classification-and-dlp",
+        "waivers-and-verdicts"
+      ],
+      "missingRuleIds": [
+        "identity-and-provenance",
+        "network-and-boundary"
+      ],
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_aff8297c0ae74643893e4e20",
+        "byteSha256": "22d79e324a47937cc2aabe193af52596f930b06083fc013c15d981b987c2dab6",
+        "stateRoot": "sha256-11e80fc3e10da96e93cf4efe6bcc0518c5aa2ad2d6a0c7b344a536467c7cc861",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-75fe264b70e02db22422cac881991a37b450d47c31bc96440b0da36e3bead6e3",
+        "pack": {
+          "byteSha256": "22d79e324a47937cc2aabe193af52596f930b06083fc013c15d981b987c2dab6",
+          "stateRoot": "sha256-11e80fc3e10da96e93cf4efe6bcc0518c5aa2ad2d6a0c7b344a536467c7cc861"
+        }
+      }
+    },
+    "edition-a-network-only": {
+      "editionKey": "edition-a",
+      "bundleFile": "proof/edition-a-network-only.receipt.json",
+      "packFile": "proof/edition-a.v5",
+      "query": "network perimeter covert dns tunnel boundary",
+      "limit": 2,
+      "retrievedRuleIds": [
+        "network-and-boundary"
+      ],
+      "missingRuleIds": [
+        "classification-and-dlp",
+        "identity-and-provenance",
+        "waivers-and-verdicts"
+      ],
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_d95508d356e64b1ca5c56381",
+        "byteSha256": "ef82b51f5936f0711bad19b859e1039312fff5852f45e96f26eeb99c19abc965",
+        "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-88e88c1dd50ad7c17f1fb71d0e0d7207d11bf8bae2fe2c1c9f07df5c8859059b",
+        "pack": {
+          "byteSha256": "ef82b51f5936f0711bad19b859e1039312fff5852f45e96f26eeb99c19abc965",
+          "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea"
+        }
+      }
+    }
+  }
+}

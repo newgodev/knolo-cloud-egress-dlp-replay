@@ -1,0 +1,42 @@
+{
+  "requestId": "egress-eu-lakehouse-clean",
+  "title": "Clean EU Internal Lakehouse Replication (Zero Waivers Needed)",
+  "description": "INTERNAL EU_ONLY dataset (2,500 rows, 12 MB) replicated within EU_DE to lakehouse-eu.internal.example over S3_PRIVATELINK TLS_1_3 with CMEK and enforcing proxy. Both Edition A and Edition B return ALLOW_EGRESS.",
+  "sourceAccount": "acct-prod-analytics-01",
+  "workloadId": "lakehouse-sync-eu",
+  "requestEpoch": 1796083200,
+  "dlpAttestation": {
+    "verified": true,
+    "issuedAtEpoch": 1796083080,
+    "scannerVersion": "dlp-classifier-4.2",
+    "datasetDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "dataset": {
+    "datasetId": "ds-eu-telemetry-agg",
+    "datasetDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "classification": "INTERNAL",
+    "residencyConstraint": "EU_ONLY",
+    "rowCount": 2500,
+    "payloadMb": 12,
+    "dlpScanCompleted": true,
+    "secretFindingsCount": 0,
+    "unmaskedRestrictedFields": 0,
+    "cmekEncrypted": true
+  },
+  "destination": {
+    "domain": "lakehouse-eu.internal.example",
+    "region": "EU_DE",
+    "sinkClass": "INTERNAL_LAKEHOUSE",
+    "protocol": "S3_PRIVATELINK",
+    "tlsMode": "TLS_1_3",
+    "publicInternet": false,
+    "dnsTunnelDetected": false
+  },
+  "caller": {
+    "spiffeId": "spiffe://prod.cloud.example/ns/analytics/sa/lakehouse-sync",
+    "authMode": "OIDC_STS",
+    "proxyMode": "ENFORCING",
+    "workloadClass": "PRODUCTION_JOB"
+  },
+  "waivers": []
+}

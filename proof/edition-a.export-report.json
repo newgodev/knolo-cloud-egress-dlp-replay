@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "license": "Apache-2.0",
+  "findings": [],
+  "overrides": [],
+  "images": [
+    {
+      "scope": "files",
+      "file": "proof/edition-a.v5",
+      "sha256": "ef82b51f5936f0711bad19b859e1039312fff5852f45e96f26eeb99c19abc965",
+      "stateRoot": "sha256-d4467f3bb95cb2356fbac44c38d75859e340ae93d200e0106b4a0fe7bdbdf0ea",
+      "bytes": 8281
+    }
+  ]
+}
